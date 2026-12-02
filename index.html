@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вкусно — просто о еде</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#home">ВКУСНО<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+    <nav id="nav">
+      <a href="#about">О проекте</a>
+      <a href="#recipes">Рецепты</a>
+      <a href="#tips">Советы</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">ЕДА • ВДОХНОВЕНИЕ • ВКУС</p>
+        <h1>Готовить —<br><em>это просто.</em></h1>
+        <p class="hero-text">Идеи для вкусных блюд на каждый день. Выбирай рецепт, пробуй новое и наслаждайся результатом.</p>
+        <a class="button" href="#recipes">Найти рецепт <span>→</span></a>
+      </div>
+      <div class="hero-card">
+        <span class="card-icon">✳</span>
+        <p class="card-label">РЕЦЕПТ ДНЯ</p>
+        <h2>Паста с томатами</h2>
+        <p>Просто, быстро и очень вкусно.</p>
+        <div class="card-meta"><span>◷ 20 минут</span><span>★ Легко</span></div>
+      </div>
+      <div class="decor decor-one"></div><div class="decor decor-two"></div>
+    </section>
+
+    <section class="section intro" id="about">
+      <p class="eyebrow">НАША ФИЛОСОФИЯ</p>
+      <h2>Хорошая еда не должна быть сложной.</h2>
+      <p>Здесь собраны понятные идеи, доступные ингредиенты и небольшие хитрости, которые помогают готовить с удовольствием.</p>
+    </section>
+
+    <section class="section recipes" id="recipes">
+      <div class="section-heading">
+        <div><p class="eyebrow">ЧТО ПРИГОТОВИТЬ?</p><h2>Популярные рецепты</h2></div>
+        <div class="filters" role="group" aria-label="Фильтр рецептов">
+          <button class="filter active" data-filter="all">Все</button>
+          <button class="filter" data-filter="breakfast">Завтрак</button>
+          <button class="filter" data-filter="lunch">Обед</button>
+          <button class="filter" data-filter="dessert">Десерт</button>
+        </div>
+      </div>
+      <div class="recipe-grid" id="recipeGrid">
+        <article class="recipe" data-category="breakfast">
+          <div class="recipe-number">01</div><span class="tag">ЗАВТРАК</span>
+          <h3>Сырники</h3><p>Нежные сырники с творогом и лёгкой золотистой корочкой.</p>
+          <div class="recipe-bottom"><span>◷ 25 мин</span><button class="details" data-recipe="Сырники|Смешай 300 г творога, яйцо, 2 столовые ложки муки и немного сахара. Сформируй небольшие лепёшки и обжарь на среднем огне до золотистой корочки.">Как готовить ↗</button></div>
+        </article>
+        <article class="recipe" data-category="lunch">
+          <div class="recipe-number">02</div><span class="tag">ОБЕД</span>
+          <h3>Паста с томатами</h3><p>Ароматная паста с томатным соусом, чесноком и зеленью.</p>
+          <div class="recipe-bottom"><span>◷ 20 мин</span><button class="details" data-recipe="Паста с томатами|Отвари пасту по инструкции. На сковороде прогрей измельчённый чеснок, добавь нарезанные томаты, соль и перец. Потуши 7–10 минут, смешай с пастой и добавь зелень.">Как готовить ↗</button></div>
+        </article>
+        <article class="recipe" data-category="dessert">
+          <div class="recipe-number">03</div><span class="tag">ДЕСЕРТ</span>
+          <h3>Банановые панкейки</h3><p>Мягкие панкейки из простых продуктов для сладкого утра.</p>
+          <div class="recipe-bottom"><span>◷ 15 мин</span><button class="details" data-recipe="Банановые панкейки|Разомни спелый банан, добавь яйцо и 4 столовые ложки молока. Вмешай 5 столовых ложек муки и немного разрыхлителя. Жарь небольшие панкейки на слегка смазанной сковороде.">Как готовить ↗</button></div>
+        </article>
+      </div>
+      <p class="empty" id="emptyMessage" hidden>В этой категории пока нет рецептов.</p>
+    </section>
+
+    <section class="tips" id="tips">
+      <div><p class="eyebrow">МАЛЕНЬКИЙ СЕКРЕТ</p><h2>Готовь с интересом.<br><em>Пробуй новое.</em></h2></div>
+      <div class="tip-box"><span>✦ СОВЕТ ДНЯ</span><p id="tipText">Перед нарезкой дай ножу быть острым — так готовить быстрее и безопаснее.</p><button id="newTip" class="button button-light">Другой совет ↻</button></div>
+    </section>
+  </main>
+
+  <footer><a class="logo" href="#home">ВКУСНО<span>.</span></a><p>Вдохновение для твоей кухни · 2026</p><a href="#home" class="up">Наверх ↑</a></footer>
+
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close" id="closeModal" aria-label="Закрыть">×</button>
+      <p class="eyebrow">ПОШАГОВЫЙ РЕЦЕПТ</p><h2 id="modalTitle"></h2><p id="modalText"></p>
+      <button class="button" id="doneModal">Понятно ✓</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
